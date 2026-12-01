@@ -45,6 +45,18 @@ export const createBookingCheckoutSession = actionClient
         _errors: ["Service not found"],
       });
     }
+    const existingBooking = await prisma.booking.findFirst({
+      where: {
+        barbershopId: service.barbershopId,
+        date,
+        OR: [{ cancelled: false }, { cancelled: null }],
+      },
+    });
+    if (existingBooking) {
+      returnValidationErrors(inputSchema, {
+        _errors: ["Já existe um agendamento para essa data."],
+      });
+    }
     const formattedDate = date.toLocaleString("pt-BR", {
       dateStyle: "short",
       timeStyle: "short",
