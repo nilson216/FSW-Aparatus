@@ -50,6 +50,7 @@ export function ServiceItem({ service }: ServiceItemProps) {
 
   const handleDateSelect = (date: Date | undefined) => {
     setSelectedDate(date);
+    setSelectedTime(undefined);
   };
 
   const priceInReais = (service.priceInCents / 100).toLocaleString("pt-BR", {
