@@ -8,7 +8,7 @@ import { createBooking } from "@/app/_actions/create-booking";
 export const POST = async (request: Request) => {
   const { messages } = await request.json();
   const result = streamText({
-    model: google("gemini-2.0-flash"),
+    model: google(process.env.GEMINI_MODEL ?? "gemini-3.8-flash"),
     stopWhen: stepCountIs(10),
     system: `Você é o Agenda.ai, um assistente virtual de agendamento de barbearias.
 
