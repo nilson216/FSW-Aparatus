@@ -58,8 +58,6 @@ export function ServiceItem({ service }: ServiceItemProps) {
     currency: "BRL",
   });
 
-  const priceInReaisInteger = Math.floor(service.priceInCents / 100);
-
   const formattedDate = selectedDate
     ? selectedDate.toLocaleDateString("pt-BR", {
         day: "2-digit",
@@ -202,7 +200,7 @@ export function ServiceItem({ service }: ServiceItemProps) {
                       {service.name}
                     </p>
                     <p className="text-card-foreground text-sm font-bold">
-                      R${priceInReaisInteger},00
+                      {priceInReais}
                     </p>
                   </div>
 
