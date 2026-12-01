@@ -57,10 +57,11 @@ export const getDateAvailableTimeSlots = actionClient
       },
     });
     const occupiedTimes = bookings.map((booking) => booking.date.getTime());
+    const now = Date.now();
     const availableTimeSlots = TIME_SLOTS.filter((slot) => {
       const [hours, minutes] = slot.split(":").map(Number);
       const slotTime = addMinutes(date, hours * 60 + minutes).getTime();
-      return !occupiedTimes.includes(slotTime);
+      return slotTime > now && !occupiedTimes.includes(slotTime);
     });
     return availableTimeSlots;
   });

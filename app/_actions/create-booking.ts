@@ -22,6 +22,11 @@ export const createBooking = actionClient
         _errors: ["Unauthorized"],
       });
     }
+    if (date < new Date()) {
+      returnValidationErrors(inputSchema, {
+        _errors: ["Não é possível agendar em um horário que já passou."],
+      });
+    }
     const service = await prisma.barbershopService.findUnique({
       where: {
         id: serviceId,
