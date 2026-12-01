@@ -6,7 +6,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import Stripe from "stripe";
 import { prisma } from "@/lib/prisma";
-import { format } from "date-fns";
+import { APP_TIME_ZONE } from "@/lib/utils";
 
 const inputSchema = z.object({
   serviceId: z.uuid(),
@@ -40,6 +40,11 @@ export const createBookingCheckoutSession = actionClient
         _errors: ["Service not found"],
       });
     }
+    const formattedDate = date.toLocaleString("pt-BR", {
+      dateStyle: "short",
+      timeStyle: "short",
+      timeZone: APP_TIME_ZONE,
+    });
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
     const checkoutSession = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
@@ -58,7 +63,7 @@ export const createBookingCheckoutSession = actionClient
             currency: "brl",
             unit_amount: service.priceInCents,
             product_data: {
-              name: `${service.barbershop.name} - ${service.name} em ${format(date, "dd/MM/yyyy HH:mm")}`,
+              name: `${service.barbershop.name} - ${service.name} em ${formattedDate}`,
               description: service.description,
               images: [service.imageUrl],
             },

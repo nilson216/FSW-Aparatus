@@ -30,6 +30,7 @@ import {
   AlertDialogTrigger,
 } from "./ui/alert-dialog";
 import { Booking } from "@/generated/prisma/client";
+import { APP_TIME_ZONE } from "@/lib/utils";
 
 interface BookingItemProps {
   booking: {
@@ -113,15 +114,22 @@ const BookingItem = ({ booking }: BookingItemProps) => {
 
           <div className="flex h-full w-[106px] flex-col items-center justify-center border-l py-3">
             <p className="text-xs capitalize">
-              {booking.date.toLocaleDateString("pt-BR", { month: "long" })}
+              {booking.date.toLocaleDateString("pt-BR", {
+                month: "long",
+                timeZone: APP_TIME_ZONE,
+              })}
             </p>
             <p className="text-2xl">
-              {booking.date.toLocaleDateString("pt-BR", { day: "2-digit" })}
+              {booking.date.toLocaleDateString("pt-BR", {
+                day: "2-digit",
+                timeZone: APP_TIME_ZONE,
+              })}
             </p>
             <p className="text-xs">
               {booking.date.toLocaleTimeString("pt-BR", {
                 hour: "2-digit",
                 minute: "2-digit",
+                timeZone: APP_TIME_ZONE,
               })}
             </p>
           </div>
@@ -187,6 +195,7 @@ const BookingItem = ({ booking }: BookingItemProps) => {
                 {booking.date.toLocaleDateString("pt-BR", {
                   day: "2-digit",
                   month: "long",
+                  timeZone: APP_TIME_ZONE,
                 })}
               </p>
             </div>
@@ -196,6 +205,7 @@ const BookingItem = ({ booking }: BookingItemProps) => {
                 {booking.date.toLocaleTimeString("pt-BR", {
                   hour: "2-digit",
                   minute: "2-digit",
+                  timeZone: APP_TIME_ZONE,
                 })}
               </p>
             </div>

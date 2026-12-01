@@ -13,6 +13,7 @@ import {
 import { Calendar } from "./ui/calendar";
 import { Separator } from "./ui/separator";
 import { useState } from "react";
+import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useAction } from "next-safe-action/hooks";
 import { createBooking } from "../_actions/create-booking";
@@ -21,6 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getDateAvailableTimeSlots } from "../_actions/get-date-available-time-slots";
 import { createBookingCheckoutSession } from "../_actions/create-booking-checkout-session";
 import { loadStripe } from "@stripe/stripe-js";
+import { getDateInAppTimeZone } from "@/lib/utils";
 
 interface ServiceItemProps {
   service: BarbershopService & {
@@ -41,7 +43,7 @@ export function ServiceItem({ service }: ServiceItemProps) {
     queryFn: () =>
       getDateAvailableTimeSlots({
         barbershopId: service.barbershopId,
-        date: selectedDate!,
+        date: getDateInAppTimeZone(format(selectedDate!, "yyyy-MM-dd")),
       }),
     enabled: Boolean(selectedDate),
   });
@@ -77,11 +79,10 @@ export function ServiceItem({ service }: ServiceItemProps) {
     if (!selectedTime || !selectedDate) {
       return;
     }
-    const timeSplitted = selectedTime.split(":"); // [10, 00]
-    const hours = timeSplitted[0];
-    const minutes = timeSplitted[1];
-    const date = new Date(selectedDate);
-    date.setHours(Number(hours), Number(minutes));
+    const date = getDateInAppTimeZone(
+      format(selectedDate, "yyyy-MM-dd"),
+      selectedTime,
+    );
     const checkoutSessionResult = await executeCreateBookingCheckoutSession({
       serviceId: service.id,
       date,

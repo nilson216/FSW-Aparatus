@@ -3,7 +3,7 @@
 import { actionClient } from "@/lib/action-client";
 import { prisma } from "@/lib/prisma";
 import z from "zod";
-import { endOfDay, format, startOfDay } from "date-fns";
+import { addDays, addMinutes } from "date-fns";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { returnValidationErrors } from "next-safe-action";
@@ -51,17 +51,17 @@ export const getDateAvailableTimeSlots = actionClient
         barbershopId,
         OR: [{ cancelled: false }, { cancelled: null }],
         date: {
-          gte: startOfDay(date),
-          lte: endOfDay(date),
+          gte: date,
+          lt: addDays(date, 1),
         },
       },
     });
-    const occupiedSlots = bookings.map((booking) =>
-      format(booking.date, "HH:mm"),
-    );
-    const availableTimeSlots = TIME_SLOTS.filter(
-      (slot) => !occupiedSlots.includes(slot),
-    );
+    const occupiedTimes = bookings.map((booking) => booking.date.getTime());
+    const availableTimeSlots = TIME_SLOTS.filter((slot) => {
+      const [hours, minutes] = slot.split(":").map(Number);
+      const slotTime = addMinutes(date, hours * 60 + minutes).getTime();
+      return !occupiedTimes.includes(slotTime);
+    });
     return availableTimeSlots;
   });
 
