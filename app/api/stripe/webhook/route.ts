@@ -45,6 +45,17 @@ export const POST = async (request: Request) => {
         ? paymentIntent.latest_charge
         : paymentIntent?.latest_charge?.id;
 
+    const existingBooking = chargeId
+      ? await prisma.booking.findFirst({
+          where: {
+            stripeChargeId: chargeId,
+          },
+        })
+      : null;
+    if (existingBooking) {
+      return NextResponse.json({ received: true });
+    }
+
     await prisma.booking.create({
       data: {
         barbershopId,
