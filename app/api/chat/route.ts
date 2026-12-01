@@ -1,14 +1,15 @@
 import { streamText, convertToModelMessages, tool, stepCountIs } from "ai";
-import { google } from "@ai-sdk/google";
 import z from "zod";
 import { prisma } from "@/lib/prisma";
 import { getDateAvailableTimeSlots } from "@/app/_actions/get-date-available-time-slots";
 import { createBooking } from "@/app/_actions/create-booking";
+import { createChatModel } from "@/lib/chat-model";
 
 export const POST = async (request: Request) => {
   const { messages } = await request.json();
   const result = streamText({
-    model: google(process.env.GEMINI_MODEL ?? "gemini-3.8-flash"),
+    model: createChatModel(),
+    maxRetries: 1,
     stopWhen: stepCountIs(10),
     system: `Você é o Agenda.ai, um assistente virtual de agendamento de barbearias.
 
