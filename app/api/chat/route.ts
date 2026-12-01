@@ -12,7 +12,7 @@ export const POST = async (request: Request) => {
     model: createChatModel(),
     maxRetries: 1,
     stopWhen: stepCountIs(10),
-    system: `Você é o Agenda.ai, um assistente virtual de agendamento de barbearias.
+    system: `Você é o Aparatus, um assistente virtual de agendamento de barbearias.
 
     DATA ATUAL: Hoje é ${new Date().toLocaleDateString("pt-BR", {
       weekday: "long",
