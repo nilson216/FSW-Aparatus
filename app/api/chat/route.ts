@@ -3,6 +3,7 @@ import z from "zod";
 import { prisma } from "@/lib/prisma";
 import { getDateAvailableTimeSlots } from "@/app/_actions/get-date-available-time-slots";
 import { createBooking } from "@/app/_actions/create-booking";
+import { APP_TIME_ZONE, getDateInAppTimeZone } from "@/lib/utils";
 import { createChatModel } from "@/lib/chat-model";
 
 export const POST = async (request: Request) => {
@@ -18,7 +19,8 @@ export const POST = async (request: Request) => {
       year: "numeric",
       month: "long",
       day: "numeric",
-    })} (${new Date().toISOString().split("T")[0]})
+      timeZone: APP_TIME_ZONE,
+    })} (${new Date().toLocaleDateString("sv-SE", { timeZone: APP_TIME_ZONE })})
 
     Seu objetivo é ajudar os usuários a:
     - Encontrar barbearias (por nome ou todas disponíveis)
@@ -131,7 +133,7 @@ export const POST = async (request: Request) => {
             ),
         }),
         execute: async ({ barbershopId, date }) => {
-          const parsedDate = new Date(date);
+          const parsedDate = getDateInAppTimeZone(date);
           const result = await getDateAvailableTimeSlots({
             barbershopId,
             date: parsedDate,
@@ -160,7 +162,10 @@ export const POST = async (request: Request) => {
             .describe("Data em ISO String para a qual deseja agendar"),
         }),
         execute: async ({ serviceId, date }) => {
-          const parsedDate = new Date(date);
+          const parsedDate = getDateInAppTimeZone(
+            date.slice(0, 10),
+            date.slice(11, 16),
+          );
           const result = await createBooking({
             serviceId,
             date: parsedDate,
