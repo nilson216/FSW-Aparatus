@@ -81,6 +81,12 @@ const BookingItem = ({ booking }: BookingItemProps) => {
 
   const status = getStatus(booking);
   const isConfirmed = status === "confirmed";
+  const statusLabel =
+    status === "confirmed"
+      ? "Confirmado"
+      : status === "finished"
+        ? "Finalizado"
+        : "Cancelado";
 
   return (
     <Sheet open={sheetIsOpen} onOpenChange={setSheetIsOpen}>
@@ -94,11 +100,7 @@ const BookingItem = ({ booking }: BookingItemProps) => {
                   : "bg-muted text-muted-foreground uppercase"
               }
             >
-              {status === "confirmed"
-                ? "Confirmado"
-                : status === "finished"
-                  ? "Finalizado"
-                  : "Cancelado"}
+              {statusLabel}
             </Badge>
 
             <div className="flex flex-col gap-2">
@@ -175,7 +177,7 @@ const BookingItem = ({ booking }: BookingItemProps) => {
                 : "bg-muted text-muted-foreground uppercase"
             }
           >
-            {isConfirmed ? "Confirmado" : "Finalizado"}
+            {statusLabel}
           </Badge>
 
           {/* Card com informações da reserva */}
