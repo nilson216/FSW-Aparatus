@@ -37,6 +37,7 @@ export const createBooking = actionClient
       where: {
         barbershopId: service.barbershopId,
         date,
+        OR: [{ cancelled: false }, { cancelled: null }],
       },
     });
     if (existingBooking) {

@@ -49,6 +49,7 @@ export const getDateAvailableTimeSlots = actionClient
     const bookings = await prisma.booking.findMany({
       where: {
         barbershopId,
+        OR: [{ cancelled: false }, { cancelled: null }],
         date: {
           gte: startOfDay(date),
           lte: endOfDay(date),
